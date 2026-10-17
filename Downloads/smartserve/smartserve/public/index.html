@@ -4,25 +4,60 @@
 <title>SmartServe AI</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <style>
-:root{--bg:#0b0710;--card:#17101f;--bd:#2b2238;--tx:#f3eef8;--mu:#a89bb8;--ac:#5bc0cf;--rd:#e5484d;--am:#f5a524;--gr:#3dd68c;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#ffffff;
+  --card:#f8f8f6;
+  --bd:#e8e4d8;
+  --tx:#1a1a1a;
+  --mu:#7a7060;
+  --ac:#c9a84c;
+  --ac2:#e8c96a;
+  --ac-dark:#9e7c2a;
+  --rd:#d93025;
+  --am:#e67e00;
+  --gr:#1e8a4a;
+  --shadow:0 2px 12px rgba(180,150,60,0.10);
+  --shadow-lg:0 4px 24px rgba(180,150,60,0.16);
+  color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 'Inter',system-ui,sans-serif}
 .app{max-width:760px;margin:0 auto;padding:12px 14px 90px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-h1{font-size:19px;margin:0}h1 span,h3{color:var(--ac)}h3{margin:0 0 8px;font-size:14px;text-transform:uppercase}
-button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:10px}
-.p{background:var(--ac);border-color:var(--ac);color:#06161a;font-weight:600}.d{background:var(--rd);border-color:var(--rd)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k{font-size:11px;color:var(--mu);text-transform:uppercase}.v{font-size:22px;font-weight:700}
-.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--bd)}.mu{color:var(--mu);font-size:13px}
-.tag{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}.fresh{color:var(--gr)}.soon{color:var(--am)}.expired{color:var(--rd)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;color:var(--mu);padding:12px 4px}nav .on{color:var(--ac);font-weight:700}
-input,select{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:8px;width:100%;margin:3px 0 8px}
-.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:20px}.bars div{flex:1;background:var(--ac);border-radius:5px 5px 0 0;position:relative}
-.bars b{position:absolute;top:-16px;width:100%;text-align:center;font-size:11px;font-weight:400}
-#reader{width:100%;border-radius:12px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding:12px 16px;background:linear-gradient(135deg,#1a1a1a 0%,#2d2408 100%);border-radius:16px;box-shadow:var(--shadow-lg)}
+header h1{color:#ffffff}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-0.3px}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+h3{color:var(--ac-dark);margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:10px;transition:all 0.18s ease;font-weight:500}
+button:hover{border-color:var(--ac);box-shadow:0 0 0 2px rgba(201,168,76,0.15)}
+.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:var(--ac);color:#1a1200;font-weight:700;box-shadow:0 2px 8px rgba(201,168,76,0.35)}
+.p:hover{background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 4px 16px rgba(201,168,76,0.45);transform:translateY(-1px)}
+.d{background:#fdf2f1;border-color:#f5c6c4;color:var(--rd)}
+.d:hover{background:#fde8e7;border-color:var(--rd)}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow);transition:box-shadow 0.18s}
+.card:hover{box-shadow:var(--shadow-lg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:0.6px;font-weight:600}
+.v{font-size:22px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1.5px solid var(--bd)}
+.mu{color:var(--mu);font-size:13px}
+.tag{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:700}
+.fresh{color:var(--gr);background:#eaf7ef;border:1px solid #b3e6c9}
+.soon{color:var(--am);background:#fff4e5;border:1px solid #ffd591}
+.expired{color:var(--rd);background:#fdf2f1;border:1px solid #f5c6c4}
+nav{position:fixed;left:0;right:0;bottom:0;background:#ffffff;border-top:2px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 16px rgba(180,150,60,0.10)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:12px 4px;font-size:13px;font-weight:500}
+nav .on{color:var(--ac-dark);font-weight:700}
+input,select{font:inherit;background:#ffffff;color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:8px 12px;width:100%;margin:3px 0 8px;transition:border-color 0.18s,box-shadow 0.18s;outline:none}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(201,168,76,0.15)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:20px}
+.bars div{flex:1;background:linear-gradient(180deg,var(--ac2),var(--ac));border-radius:5px 5px 0 0;position:relative;transition:opacity 0.18s}
+.bars div:hover{opacity:0.8}
+.bars b{position:absolute;top:-18px;width:100%;text-align:center;font-size:11px;font-weight:600;color:var(--ac-dark)}
+#reader{width:100%;border-radius:12px;overflow:hidden;border:2px solid var(--bd)}
 </style></head><body><div class="app">
-<header><div><h1>SmartServe <span>AI</span></h1><div class="mu" id="dt"></div></div><button class="p" onclick="adv()">⏭ Next day</button></header>
+<header><div><h1>SmartServe <span>AI</span></h1><div style="color:#c9a84c;font-size:13px;font-weight:500" id="dt"></div></div><button class="p" onclick="adv()">⏭ Next day</button></header>
 <main id="m"></main></div><nav id="nv"></nav>
 <script>
 const api=(p,o)=>fetch('/api'+p,o).then(r=>{if(!r.ok)throw new Error('API error');return r.json()});
